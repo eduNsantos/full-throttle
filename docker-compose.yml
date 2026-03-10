@@ -4,13 +4,15 @@ services:
     volumes:
       - .:/var/www
     working_dir: /var/www
+    ports:
+      - 8080:8080
 
     tty: true
     env_file:
       - .env
     depends_on:
       - mysql
-    # command: ["tail -f /dev/null"]
+    command: ["php -S 0.0.0.0:8080"]
 
   mysql:
     image: mysql:8
